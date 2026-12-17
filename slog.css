@@ -1,0 +1,417 @@
+:root {
+  --bg-dark: #070f1e;
+  --bg-card: #ffffff;
+  --text-light: #ffffff;
+  --text-muted: #9eb0cc;
+  --text-dark: #101828;
+  --accent-green: #b4f286;
+  --accent-green-hover: #9ee06f;
+  --accent-blue: #3b6cd4;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ozadje po vzorcu Fluent (temna podlaga z nežnim zelenim in modrim sijajem) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 35%, rgba(114, 194, 96, 0.28), transparent 38%),
+    radial-gradient(circle at 92% 45%, rgba(114, 194, 96, 0.25), transparent 35%),
+    radial-gradient(circle at 50% 20%, rgba(45, 96, 200, 0.18), transparent 45%),
+    linear-gradient(135deg, #060d19 0%, #0b1933 50%, #060e1c 100%);
+  z-index: -1;
+}
+
+/* Glava in navigacija */
+header {
+  width: 100%;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(7, 15, 30, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.logo-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  color: var(--bg-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #dbe4f3;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  transition: color 0.2s, background 0.2s;
+}
+
+nav a:hover {
+  color: var(--accent-green);
+}
+
+nav a.trenutna {
+  color: var(--accent-green);
+  background: rgba(180, 242, 134, 0.12);
+}
+
+.nav-cta {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-cta:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Glavna vsebina */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+}
+
+/* Hero sekcija na Home */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 0.85fr;
+  gap: 2.2rem;
+  align-items: center;
+}
+
+.hero-left h1 {
+  font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+  line-height: 1.03;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
+}
+
+.hero-left p {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  max-width: 36ch;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent-green);
+  color: #0b1606;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover {
+  background: var(--accent-green-hover);
+  transform: translateY(-1px);
+}
+
+/* Osrednja bela kartica po vzorcu Fluent */
+.phone-card {
+  background: var(--bg-card);
+  color: var(--text-dark);
+  border-radius: 28px;
+  padding: 1.6rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  border: 6px solid rgba(255, 255, 255, 0.15);
+}
+
+.phone-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f1f5f9;
+  border-radius: 999px;
+  padding: 0.25rem;
+  margin-bottom: 1.1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tab-active {
+  background: #ffffff;
+  color: var(--accent-blue);
+  border-radius: 999px;
+  padding: 0.35rem 0.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.tab-inactive {
+  color: #475569;
+  padding: 0.35rem 0.5rem;
+}
+
+.card-body-box {
+  background: #f3f6fb;
+  border-radius: 14px;
+  padding: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.card-body-box ul {
+  margin: 0.6rem 0 0.9rem 1.2rem;
+}
+
+.card-footer-btn {
+  display: inline-block;
+  margin-top: 0.8rem;
+  background: var(--accent-blue);
+  color: #ffffff;
+  padding: 0.45rem 0.95rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Desni oblački pogovora po vzorcu Fluent */
+.chat-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bubble {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 0.95rem 1.1rem;
+  font-size: 0.9rem;
+  color: #d6e2f5;
+}
+
+.bubble span {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8ca4c8;
+  margin-bottom: 0.25rem;
+}
+
+.bubble.highlight {
+  background: rgba(59, 108, 212, 0.16);
+  border-color: rgba(125, 168, 255, 0.32);
+}
+
+/* Notranje strani (About, Preference, Kontakt) */
+.page-header {
+  margin-bottom: 2.2rem;
+}
+
+.page-header h1 {
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+}
+
+.page-header p {
+  color: var(--text-muted);
+  max-width: 60ch;
+}
+
+.content-panel {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 2rem;
+}
+
+.content-panel p + p {
+  margin-top: 1.1rem;
+}
+
+/* Preference: 3 stolpci na širokem, 1 na ozkem */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.pref-card {
+  background: var(--bg-card);
+  color: var(--text-dark);
+  border-radius: 20px;
+  padding: 1.8rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pref-card h2 {
+  font-size: 1.3rem;
+  color: #0f172a;
+}
+
+.pref-card p {
+  color: #475569;
+  font-size: 0.98rem;
+}
+
+/* Kontaktni obrazec */
+.contact-form {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(7, 15, 30, 0.7);
+  color: var(--text-light);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid var(--accent-green);
+  border-color: transparent;
+}
+
+/* Noga */
+footer {
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(7, 15, 30, 0.85);
+  text-align: center;
+  padding: 1.4rem 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Odzivnost za ozke zaslone */
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav ul {
+    gap: 0.7rem;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  main {
+    padding: 2rem 1rem;
+  }
+
+  .content-panel {
+    padding: 1.4rem;
+  }
+}
